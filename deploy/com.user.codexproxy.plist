@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.codexproxy</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <!-- launchd 不展开 ~，改成你自己的绝对路径 -->
+        <string>/Users/YOURNAME/.codex/codex_proxy.py</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>CODEX_PROXY_BACKEND</key>
+        <string>http://127.0.0.1:8000</string>
+        <key>CODEX_PROXY_MODEL</key>
+        <string>qwen3.8-27b</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardErrorPath</key>
+    <string>/tmp/codex_proxy.err</string>
+</dict>
+</plist>

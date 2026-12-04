@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# 调试转储（CODEX_PROXY_DEBUG_DUMP=1 时生成）
+*.jsonl

@@ -1,0 +1,27 @@
+# codex 端参考配置：放到 ~/.codex/config.toml
+# 把 /Users/YOURNAME 换成你自己的家目录绝对路径（TOML 里不展开 ~）
+
+model_provider = "custom"
+model = "qwen3.8-27b"
+model_reasoning_effort = "xhigh"
+model_reasoning_summary = "concise"
+show_raw_agent_reasoning = false
+disable_response_storage = true
+
+model_catalog_json = "/Users/YOURNAME/.codex/model_catalog.json"
+
+[model_providers.custom]
+name = "custom"
+wire_api = "responses"
+requires_openai_auth = true
+base_url = "http://127.0.0.1:8899/v1"
+
+# 让 codex 在这些目录里免确认（按需增删）
+[projects."/Users/YOURNAME"]
+trust_level = "trusted"
+
+[tui.model_availability_nux]
+"gpt-5.6-sol" = 1
+
+[features]
+code_mode_host = false
